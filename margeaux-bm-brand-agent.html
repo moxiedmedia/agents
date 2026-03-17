@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margeaux — Brick & Mortar Brand Audit · Moxied Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Cormorant:ital,wght@0,300;1,300;1,400&family=Sulphur+Point:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#252A2A;--surface:#F2E1C7;--gold:#F2C888;--rust:#915540;--steel:#7E8BA0;--sage:#709182;--cream:#F2E1C7;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Sulphur Point',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.35;}
+.header{padding:36px 60px 32px;border-bottom:1px solid rgba(242,225,199,0.08);display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;}
+.brand-name{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:400;font-style:italic;color:var(--cream);line-height:1;}.brand-name em{color:var(--cream);font-style:normal;}
+.brand-sub{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--steel);margin-top:4px;}
+.by-line{font-size:11px;color:rgba(242,225,199,0.35);letter-spacing:0.06em;text-align:right;line-height:1.6;}.by-line strong{color:var(--gold);font-weight:400;}
+.wrapper{max-width:860px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+.intro{padding:64px 0 48px;border-bottom:1px solid rgba(242,225,199,0.08);}
+.intro-eyebrow{font-size:9px;letter-spacing:0.26em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.intro-eyebrow::before{content:'';width:16px;height:1px;background:var(--rust);display:block;}
+.intro-headline{font-family:'Cormorant',serif;font-size:clamp(32px,4vw,52px);font-weight:300;font-style:italic;line-height:1.1;color:var(--cream);margin-bottom:20px;}
+.intro-body{font-size:13px;line-height:1.85;letter-spacing:0.05em;color:rgba(242,225,199,0.45);max-width:600px;}
+.form-section{padding:52px 0;}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}.form-group.full{grid-column:1/-1;}
+.form-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--steel);}
+.form-input,.form-select,.form-textarea{background:rgba(242,225,199,0.04);border:1px solid rgba(242,225,199,0.1);padding:13px 16px;font-family:'Sulphur Point',sans-serif;font-size:12px;letter-spacing:0.05em;color:var(--cream);outline:none;border-radius:1px;transition:border-color 0.2s;-webkit-appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(145,85,64,0.6);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(242,225,199,0.2);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(242,225,199,0.3)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
+.form-select option{background:#252A2A;}.form-textarea{resize:vertical;min-height:100px;line-height:1.7;}
+.run-btn{display:flex;align-items:center;gap:16px;margin-top:8px;}
+.btn-primary{background:var(--rust);color:var(--cream);padding:15px 48px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.22em;text-transform:uppercase;border:none;border-radius:1px;cursor:pointer;transition:opacity 0.2s;}.btn-primary:hover{opacity:0.82;}
+.btn-hint{font-size:11px;color:rgba(242,225,199,0.3);letter-spacing:0.06em;}
+.loading{display:none;padding:80px 0;text-align:center;}.loading.active{display:block;}
+.loading-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;}
+.loading-bar-track{width:100%;height:2px;background:rgba(242,225,199,0.08);border-radius:1px;margin-bottom:16px;}
+.loading-bar{height:2px;background:var(--rust);border-radius:1px;width:0%;transition:width 0.4s ease;}
+.loading-stage{font-family:'Cormorant',serif;font-size:20px;font-style:italic;color:rgba(242,225,199,0.45);}
+.report{display:none;padding:52px 0 80px;}.report.active{display:block;}
+.report-header{padding-bottom:40px;border-bottom:1px solid rgba(242,225,199,0.08);margin-bottom:40px;}
+.report-eyebrow{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;}
+.report-title{font-family:'Cormorant',serif;font-size:clamp(40px,5vw,72px);font-weight:400;font-style:italic;color:var(--cream);line-height:0.95;margin-bottom:20px;}
+.report-meta{display:flex;flex-wrap:wrap;gap:8px;}.report-meta span{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(242,225,199,0.3);border:1px solid rgba(242,225,199,0.1);padding:5px 10px;}
+.score-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:48px;}
+.score-item{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:20px 16px;text-align:center;}
+.score-num{font-family:'Bodoni Moda',serif;font-size:40px;font-weight:400;font-style:italic;line-height:1;margin-bottom:8px;}
+.score-num.high{color:var(--sage);}.score-num.mid{color:var(--gold);}.score-num.low{color:var(--rust);}
+.score-label{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,225,199,0.35);line-height:1.4;}
+.report-section{margin-bottom:44px;}
+.section-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';width:16px;height:1px;background:var(--rust);display:block;}
+.section-title{font-family:'Bodoni Moda',serif;font-size:clamp(22px,2.5vw,34px);font-weight:400;font-style:italic;color:var(--cream);line-height:1.05;margin-bottom:16px;}
+.section-body p{font-size:14px;line-height:1.85;letter-spacing:0.04em;color:rgba(242,225,199,0.5);margin-bottom:14px;}
+.pull-quote{background:var(--rust);padding:36px 40px;margin:40px 0;}
+.pull-quote p{font-family:'Cormorant',serif;font-size:clamp(20px,2.5vw,30px);font-style:italic;font-weight:300;color:var(--cream);line-height:1.4;}
+.divider{border:none;border-top:1px solid rgba(242,225,199,0.08);margin:44px 0;}
+.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;}
+.matrix-card{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:24px;}
+.matrix-card-label{font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;}
+.matrix-card-title{font-family:'Bodoni Moda',serif;font-size:18px;font-weight:700;font-style:italic;color:var(--gold);margin-bottom:10px;}
+.matrix-card p{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.comp-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;}
+.comp-card{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:28px 24px;}
+.comp-card-label{font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;}
+.comp-card-name{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:700;font-style:italic;color:var(--gold);margin-bottom:12px;}
+.comp-card p{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.gap-block{margin-top:2px;padding:24px;background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);border-left:2px solid var(--rust);}
+.gap-block p{font-size:14px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.action-list{list-style:none;display:flex;flex-direction:column;gap:2px;margin-top:20px;}
+.action-list li{display:flex;gap:20px;align-items:flex-start;background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:24px;}
+.action-num{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:700;font-style:italic;color:rgba(242,225,199,0.08);line-height:1;min-width:32px;}
+.action-text strong{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;font-weight:400;}
+.action-text{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.cta-block{background:var(--surface);padding:52px 48px;margin-top:44px;}
+.cta-eyebrow{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:16px;}
+.cta-headline{font-family:'Bodoni Moda',serif;font-size:clamp(28px,3vw,44px);font-weight:400;font-style:italic;color:var(--bg);line-height:1.05;margin-bottom:16px;}
+.cta-body{font-size:13px;line-height:1.8;color:rgba(37,42,42,0.55);margin-bottom:28px;}
+.cta-btn{background:var(--rust);color:var(--cream);padding:14px 40px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;border:none;border-radius:1px;cursor:pointer;transition:opacity 0.2s;}.cta-btn:hover{opacity:0.82;}
+.report-actions{display:flex;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(242,225,199,0.08);}
+.btn-outline{background:transparent;color:rgba(242,225,199,0.45);border:1px solid rgba(242,225,199,0.15);padding:11px 28px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;border-radius:1px;transition:all 0.2s;}.btn-outline:hover{color:var(--cream);border-color:rgba(242,225,199,0.4);}
+@media(max-width:768px){.header{padding:24px;flex-direction:column;align-items:flex-start;gap:12px;}.wrapper{padding:0 24px;}.form-grid{grid-template-columns:1fr;}.score-strip{grid-template-columns:repeat(3,1fr);}.comp-row,.matrix-grid{grid-template-columns:1fr;}.report-actions{flex-direction:column;}}
+</style>
+</head>
+<body><script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var t = p.get('token');
+  if(t !== 'margeaux2026mxm'){
+    document.body.style.display='none';
+    window.location.replace('https://moxiedmedia.github.io/moxied/moxied-tools/');
+  }
+})();
+</script>
+<div class="header">
+  <div><div class="brand-name">Margeaux<em>.</em></div><div class="brand-sub">Brick & Mortar + MarComm Audit · Moxied Media</div></div>
+  <div class="by-line">An AI audit agent by<br><strong>Moxied Media</strong></div>
+</div>
+<div class="wrapper">
+  <div class="intro">
+    <p class="intro-eyebrow">Brick & Mortar + MarComm Audit</p>
+    <h1 class="intro-headline">Your physical brand — seen clearly, from the outside in.</h1>
+    <p class="intro-body">Margeaux audits physical businesses with the eye of a brand strategist who understands that space IS brand expression. She sees what owners miss because they're too close — and tells you exactly what to fix.</p>
+  </div>
+  <div class="form-section" id="formSection">
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" id="brandName" type="text" placeholder="e.g. The Larder, Bloom Studio"></div>
+      <div class="form-group"><label class="form-label">Website or Social URL</label><input class="form-input" id="brandURL" type="text" placeholder="yoursite.com or @handle"></div>
+      <div class="form-group"><label class="form-label">Business Type</label>
+        <select class="form-select" id="industry">
+          <option value="">Select type</option>
+          <option>Retail — Apparel / Accessories</option>
+          <option>Retail — Home / Lifestyle</option>
+          <option>Retail — Beauty / Wellness</option>
+          <option>Retail — Food / Specialty Grocery</option>
+          <option>Restaurant / Café / Bar</option>
+          <option>Fitness / Wellness Studio</option>
+          <option>Salon / Spa / Personal Care</option>
+          <option>Gallery / Creative Space</option>
+          <option>Multi-location / Chain</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Average Transaction / Visit Value</label>
+        <select class="form-select" id="pricePoint">
+          <option value="">Select range</option>
+          <option>Under $30</option><option>$30–75</option><option>$75–200</option><option>$200+</option>
+        </select>
+      </div>
+      <div class="form-group full"><label class="form-label">Target Customer</label><input class="form-input" id="targetCustomer" type="text" placeholder="Who walks through your door — and who do you wish would?"></div>
+      <div class="form-group full"><label class="form-label">Your Key Differentiator</label><input class="form-input" id="differentiator" type="text" placeholder="The thing that makes your space worth going out of the way for"></div>
+      <div class="form-group full"><label class="form-label">Competitor or Nearby Benchmark</label><input class="form-input" id="competitor" type="text" placeholder="Who do customers compare you to — local or national?"></div>
+      <div class="form-group full"><label class="form-label">Top 1–2 Brand or MarComm Concerns</label><textarea class="form-textarea" id="concerns" placeholder="Where does your brand fall short? Foot traffic, retention, online presence, staff consistency, awareness?"></textarea></div>
+    </div>
+    <div class="run-btn"><button class="btn-primary" onclick="runAudit()">Run the Audit</button><span class="btn-hint">Takes about 30 seconds.</span></div>
+  </div>
+  <div class="loading" id="loading">
+    <p class="loading-label">Margeaux is reading your brand</p>
+    <div class="loading-bar-track"><div class="loading-bar" id="loadingBar"></div></div>
+    <p class="loading-stage" id="loadingStage">Walking your physical experience...</p>
+  </div>
+  <div class="report" id="report"></div>
+</div>
+<script>
+const STAGES=['Walking your physical experience...','Reading your digital presence...','Mapping the in-store to online gap...','Assessing your marcomm strategy...','Benchmarking against the category...','Writing the honest read...'];
+function runAudit(){
+  const brand=document.getElementById('brandName').value.trim();
+  const url=document.getElementById('brandURL').value.trim();
+  const industry=document.getElementById('industry').value;
+  const price=document.getElementById('pricePoint').value;
+  const customer=document.getElementById('targetCustomer').value.trim();
+  const diff=document.getElementById('differentiator').value.trim();
+  const competitor=document.getElementById('competitor').value.trim();
+  const concerns=document.getElementById('concerns').value.trim();
+  if(!brand||!industry||!customer||!diff){alert('Please fill in Business Name, Business Type, Target Customer, and your Key Differentiator.');return;}
+  document.getElementById('formSection').style.display='none';
+  const loading=document.getElementById('loading');loading.classList.add('active');
+  const bar=document.getElementById('loadingBar');const stageEl=document.getElementById('loadingStage');
+  let idx=0,pct=0;
+  const interval=setInterval(()=>{pct+=Math.random()*18+5;if(pct>95)pct=95;bar.style.width=pct+'%';if(idx<STAGES.length-1){idx++;stageEl.textContent=STAGES[idx];}},1800);
+  const prompt=`You are Margeaux, a brick-and-mortar brand and marketing communications audit agent created by Moxied Media. You audit physical businesses with the eye of a brand strategist who understands that physical space IS brand expression. Your voice is warm but exacting. You see what owners miss because they're too close.\n\nYou are auditing this business:\n- Business Name: ${brand}\n- Website/Social: ${url||'not provided'}\n- Business Type: ${industry}\n- Average Transaction Value: ${price||'not specified'}\n- Target Customer: ${customer}\n- Their Key Differentiator: ${diff}\n- Competitor/Benchmark: ${competitor||'not specified'}\n- Brand/MarComm Concerns: ${concerns||'not specified'}\n\nKey failure modes for B&M brands: (1) beautiful space, invisible online; (2) strong social, disappointing IRL; (3) marcomm that's all acquisition and no retention; (4) staff who don't know the brand story; (5) no community infrastructure to convert walk-ins to regulars.\n\nProduce a complete audit in this EXACT JSON structure. Return ONLY valid JSON with no markdown, no preamble, no backticks.\n\n{"verdict":"One sentence. The honest bottom line. Under 22 words.","scores":{"physical_brand_experience":{"score":0,"note":"8 words max — space as brand"},"digital_instore_alignment":{"score":0,"note":"8 words max — online to IRL coherence"},"marcomm_strategy":{"score":0,"note":"8 words max — is there a real strategy"},"voice_consistency":{"score":0,"note":"8 words max — end-to-end brand coherence"},"community_retention":{"score":0,"note":"8 words max — are they building loyalty infrastructure"}},"what_works":{"headline":"6 words max — the real strength","body":"2–3 paragraphs. What is this business doing well at the brand level?"},"what_isnt_working":{"headline":"6 words max — the honest gap","body":"2–3 paragraphs. Name the specific B&M brand failure. Be direct."},"pull_quote":"The most important thing this business needs to hear. Under 28 words.","marcomm_matrix":{"headline":"What the marcomm strategy is — and what it should be","current_state":{"label":"Current State","title":"2–4 word label","body":"2–3 sentences on their current marcomm approach."},"gap":{"label":"The Gap","title":"2–4 word label","body":"2–3 sentences on the specific marcomm gap."},"opportunity":{"label":"The Opportunity","title":"2–4 word label","body":"2–3 sentences on the specific marcomm strategy this business should be running."},"channel_priority":{"label":"Channel Priority","title":"Where to focus first","body":"2–3 sentences naming the 1–2 channels that will move the needle most."}},"benchmark":{"headline":"What the comparison reveals about positioning","their_brand_name":"${brand}","their_analysis":"2–3 sentences on where this business sits relative to the benchmark.","competitor_name":"${competitor||'category standard'}","competitor_analysis":"2–3 sentences on what the benchmark does better.","the_gap":"One focused paragraph on the specific gap."},"actions":[{"priority":"This Week","title":"5 words max","body":"Something actionable before the week is out."},{"priority":"This Month","title":"5 words max","body":"A marcomm move that starts building retention or community."},{"priority":"This Quarter","title":"5 words max","body":"A structural brand or marketing investment."},{"priority":"Ongoing","title":"5 words max","body":"The discipline that turns walk-ins into regulars and regulars into advocates."}],"consulting_hook":"One sentence specific to THIS business that names what a Moxied Media engagement would unlock."}`;
+  async function callAPI(attempt) {
+    if(!attempt) attempt = 1;
+    if(attempt > 1) {
+      document.getElementById('loadingStage').textContent = 'Retrying the analysis...';
+    }
+    try {
+      var response = await fetch("https://icy-sky-f716.hi-a58.workers.dev", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ apiKey: "SK_ANT_API03_KUG1WKWD1TEL4PVMTULRPO6ZDIKHK77EP1l22MSDVCNNV83PKRGY89QUI7F_TRFJHZR_FV_EQ06FYF_3PQ1KW_9SR5QAAA", model: "claude-sonnet-4-20250514", max_tokens: 4000, messages: [{role: "user", content: prompt}] })
+      });
+      var data = await response.json();
+      clearInterval(interval);
+      bar.style.width = '100%';
+      await new Promise(function(r){ setTimeout(r, 800); });
+      loading.classList.remove('active');
+      var text = (data.content || []).map(function(b){ return b.text || ''; }).join('');
+      var clean = text.replace(/```json|```/g, '').trim();
+      var result = JSON.parse(clean);
+      renderReport(result, {brand,url,industry,price,customer,diff,competitor,concerns});
+    } catch(e) {
+      if(attempt < 3) {
+        await new Promise(function(r){ setTimeout(r, 2500); });
+        callAPI(attempt + 1);
+      } else {
+        clearInterval(interval);
+        loading.classList.remove('active');
+        renderError();
+      }
+    }
+  }
+  callAPI(1);
+}
+function sc(s){return s>=8?'high':s>=6?'mid':'low';}
+function renderReport(r,inputs){
+  const report=document.getElementById('report');
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  report.innerHTML=`
+    <div class="report-header"><div class="report-eyebrow">Margeaux · Brand + MarComm Audit</div><div class="report-title">${inputs.brand}</div><div class="report-meta"><span>${inputs.industry}</span><span>${inputs.price||'Transaction value not specified'}</span><span>vs. ${inputs.competitor||'category'}</span><span>${now}</span></div></div>
+    <div style="background:rgba(145,85,64,0.08);border:1px solid rgba(145,85,64,0.2);padding:20px 24px;margin-bottom:40px;"><p style="font-family:'Cormorant',serif;font-size:20px;font-style:italic;color:var(--cream);line-height:1.4;">${r.verdict}</p></div>
+    <div class="score-strip">${Object.entries(r.scores).map(([key,val])=>`<div class="score-item"><div class="score-num ${sc(val.score)}">${val.score}</div><div class="score-label">${key.replace(/_/g,' ')}<br><span style="font-style:italic;opacity:0.7">${val.note}</span></div></div>`).join('')}</div>
+    <div class="report-section"><div class="section-label">What's Working</div><div class="section-title">${r.what_works.headline}</div><div class="section-body">${r.what_works.body.split('\n').map(p=>p.trim()?`<p>${p}</p>`:'').join('')}</div></div>
+    <div class="pull-quote"><p>${r.pull_quote}</p></div>
+    <div class="report-section"><div class="section-label">The Honest Critique</div><div class="section-title">${r.what_isnt_working.headline}</div><div class="section-body">${r.what_isnt_working.body.split('\n').map(p=>p.trim()?`<p>${p}</p>`:'').join('')}</div></div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">MarComm Matrix</div><div class="section-title">${r.marcomm_matrix.headline}</div>
+      <div class="matrix-grid">${['current_state','gap','opportunity','channel_priority'].map(key=>`<div class="matrix-card"><div class="matrix-card-label">${r.marcomm_matrix[key].label}</div><div class="matrix-card-title">${r.marcomm_matrix[key].title}</div><p>${r.marcomm_matrix[key].body}</p></div>`).join('')}</div>
+    </div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">Benchmark</div><div class="section-title">${r.benchmark.headline}</div>
+      <div class="comp-row"><div class="comp-card"><div class="comp-card-label">Your Business</div><div class="comp-card-name">${r.benchmark.their_brand_name}</div><p>${r.benchmark.their_analysis}</p></div><div class="comp-card"><div class="comp-card-label">Benchmark</div><div class="comp-card-name">${r.benchmark.competitor_name}</div><p>${r.benchmark.competitor_analysis}</p></div></div>
+      <div class="gap-block"><div class="section-label" style="margin-bottom:8px">The Gap</div><p>${r.benchmark.the_gap}</p></div>
+    </div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">Action Plan</div><div class="section-title">Four moves. In order.</div>
+      <ul class="action-list">${r.actions.map((a,i)=>`<li><div class="action-num">${i+1}</div><div class="action-text"><strong>${a.priority} — ${a.title}</strong>${a.body}</div></li>`).join('')}</ul>
+    </div>
+    <div class="cta-block"><div class="cta-eyebrow">Take This Further</div><div class="cta-headline">This audit tells you what.<br>Moxied tells you how.</div><div class="cta-body">${r.consulting_hook}</div><button class="cta-btn" onclick="window.open('mailto:hi@moxiedmedia.io?subject=MarComm Consulting Inquiry — ${encodeURIComponent(inputs.brand)}','_blank')">Request an Evaluation →</button></div>
+    <div class="report-actions"><button class="btn-outline" onclick="window.print()">Download / Print Report</button><button class="btn-outline" onclick="location.reload()">Run Another Audit</button></div>`;
+  report.classList.add('active');report.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderError() {
+  var report = document.getElementById('report');
+  report.innerHTML = '<div style="padding:60px 0;text-align:center;max-width:560px;margin:0 auto;">' +
+    '<p style="font-family:\'Cormorant\',serif;font-size:26px;font-style:italic;color:var(--cream);margin-bottom:16px;line-height:1.3;">The analysis ran into a problem on our end.</p>' +
+    '<p style="color:var(--steel);font-size:13px;line-height:1.8;letter-spacing:0.04em;margin-bottom:32px;">We attempted the audit three times and weren\'t able to complete it. This is rare and usually resolves within a few minutes. Please try again — or reach out and we\'ll make it right.</p>' +
+    '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">' +
+    '<button class="btn-primary" onclick="location.reload()">Try Again</button>' +
+    '<a href="mailto:hi@moxiedmedia.io?subject=Audit Error" style="background:transparent;color:var(--steel);border:1px solid rgba(126,139,160,0.3);padding:14px 28px;font-family:\'Sulphur Point\',sans-serif;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;border-radius:1px;text-decoration:none;display:inline-block;">Contact Support</a>' +
+    '</div></div>';
+  report.classList.add('active');
+}!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margeaux — Brick & Mortar Brand Audit · Moxied Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Cormorant:ital,wght@0,300;1,300;1,400&family=Sulphur+Point:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#252A2A;--surface:#F2E1C7;--gold:#F2C888;--rust:#915540;--steel:#7E8BA0;--sage:#709182;--cream:#F2E1C7;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Sulphur Point',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.35;}
+.header{padding:36px 60px 32px;border-bottom:1px solid rgba(242,225,199,0.08);display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;}
+.brand-name{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:400;font-style:italic;color:var(--cream);line-height:1;}.brand-name em{color:var(--cream);font-style:normal;}
+.brand-sub{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--steel);margin-top:4px;}
+.by-line{font-size:11px;color:rgba(242,225,199,0.35);letter-spacing:0.06em;text-align:right;line-height:1.6;}.by-line strong{color:var(--gold);font-weight:400;}
+.wrapper{max-width:860px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+.intro{padding:64px 0 48px;border-bottom:1px solid rgba(242,225,199,0.08);}
+.intro-eyebrow{font-size:9px;letter-spacing:0.26em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.intro-eyebrow::before{content:'';width:16px;height:1px;background:var(--rust);display:block;}
+.intro-headline{font-family:'Cormorant',serif;font-size:clamp(32px,4vw,52px);font-weight:300;font-style:italic;line-height:1.1;color:var(--cream);margin-bottom:20px;}
+.intro-body{font-size:13px;line-height:1.85;letter-spacing:0.05em;color:rgba(242,225,199,0.45);max-width:600px;}
+.form-section{padding:52px 0;}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}.form-group.full{grid-column:1/-1;}
+.form-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--steel);}
+.form-input,.form-select,.form-textarea{background:rgba(242,225,199,0.04);border:1px solid rgba(242,225,199,0.1);padding:13px 16px;font-family:'Sulphur Point',sans-serif;font-size:12px;letter-spacing:0.05em;color:var(--cream);outline:none;border-radius:1px;transition:border-color 0.2s;-webkit-appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(145,85,64,0.6);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(242,225,199,0.2);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(242,225,199,0.3)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
+.form-select option{background:#252A2A;}.form-textarea{resize:vertical;min-height:100px;line-height:1.7;}
+.run-btn{display:flex;align-items:center;gap:16px;margin-top:8px;}
+.btn-primary{background:var(--rust);color:var(--cream);padding:15px 48px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.22em;text-transform:uppercase;border:none;border-radius:1px;cursor:pointer;transition:opacity 0.2s;}.btn-primary:hover{opacity:0.82;}
+.btn-hint{font-size:11px;color:rgba(242,225,199,0.3);letter-spacing:0.06em;}
+.loading{display:none;padding:80px 0;text-align:center;}.loading.active{display:block;}
+.loading-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;}
+.loading-bar-track{width:100%;height:2px;background:rgba(242,225,199,0.08);border-radius:1px;margin-bottom:16px;}
+.loading-bar{height:2px;background:var(--rust);border-radius:1px;width:0%;transition:width 0.4s ease;}
+.loading-stage{font-family:'Cormorant',serif;font-size:20px;font-style:italic;color:rgba(242,225,199,0.45);}
+.report{display:none;padding:52px 0 80px;}.report.active{display:block;}
+.report-header{padding-bottom:40px;border-bottom:1px solid rgba(242,225,199,0.08);margin-bottom:40px;}
+.report-eyebrow{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;}
+.report-title{font-family:'Cormorant',serif;font-size:clamp(40px,5vw,72px);font-weight:400;font-style:italic;color:var(--cream);line-height:0.95;margin-bottom:20px;}
+.report-meta{display:flex;flex-wrap:wrap;gap:8px;}.report-meta span{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(242,225,199,0.3);border:1px solid rgba(242,225,199,0.1);padding:5px 10px;}
+.score-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:48px;}
+.score-item{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:20px 16px;text-align:center;}
+.score-num{font-family:'Bodoni Moda',serif;font-size:40px;font-weight:400;font-style:italic;line-height:1;margin-bottom:8px;}
+.score-num.high{color:var(--sage);}.score-num.mid{color:var(--gold);}.score-num.low{color:var(--rust);}
+.score-label{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,225,199,0.35);line-height:1.4;}
+.report-section{margin-bottom:44px;}
+.section-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';width:16px;height:1px;background:var(--rust);display:block;}
+.section-title{font-family:'Bodoni Moda',serif;font-size:clamp(22px,2.5vw,34px);font-weight:400;font-style:italic;color:var(--cream);line-height:1.05;margin-bottom:16px;}
+.section-body p{font-size:14px;line-height:1.85;letter-spacing:0.04em;color:rgba(242,225,199,0.5);margin-bottom:14px;}
+.pull-quote{background:var(--rust);padding:36px 40px;margin:40px 0;}
+.pull-quote p{font-family:'Cormorant',serif;font-size:clamp(20px,2.5vw,30px);font-style:italic;font-weight:300;color:var(--cream);line-height:1.4;}
+.divider{border:none;border-top:1px solid rgba(242,225,199,0.08);margin:44px 0;}
+.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;}
+.matrix-card{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:24px;}
+.matrix-card-label{font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;}
+.matrix-card-title{font-family:'Bodoni Moda',serif;font-size:18px;font-weight:700;font-style:italic;color:var(--gold);margin-bottom:10px;}
+.matrix-card p{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.comp-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;}
+.comp-card{background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:28px 24px;}
+.comp-card-label{font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;}
+.comp-card-name{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:700;font-style:italic;color:var(--gold);margin-bottom:12px;}
+.comp-card p{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.gap-block{margin-top:2px;padding:24px;background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);border-left:2px solid var(--rust);}
+.gap-block p{font-size:14px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.action-list{list-style:none;display:flex;flex-direction:column;gap:2px;margin-top:20px;}
+.action-list li{display:flex;gap:20px;align-items:flex-start;background:rgba(242,225,199,0.03);border:1px solid rgba(242,225,199,0.07);padding:24px;}
+.action-num{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:700;font-style:italic;color:rgba(242,225,199,0.08);line-height:1;min-width:32px;}
+.action-text strong{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;font-weight:400;}
+.action-text{font-size:13px;line-height:1.75;color:rgba(242,225,199,0.45);}
+.cta-block{background:var(--surface);padding:52px 48px;margin-top:44px;}
+.cta-eyebrow{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:16px;}
+.cta-headline{font-family:'Bodoni Moda',serif;font-size:clamp(28px,3vw,44px);font-weight:400;font-style:italic;color:var(--bg);line-height:1.05;margin-bottom:16px;}
+.cta-body{font-size:13px;line-height:1.8;color:rgba(37,42,42,0.55);margin-bottom:28px;}
+.cta-btn{background:var(--rust);color:var(--cream);padding:14px 40px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;border:none;border-radius:1px;cursor:pointer;transition:opacity 0.2s;}.cta-btn:hover{opacity:0.82;}
+.report-actions{display:flex;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(242,225,199,0.08);}
+.btn-outline{background:transparent;color:rgba(242,225,199,0.45);border:1px solid rgba(242,225,199,0.15);padding:11px 28px;font-family:'Sulphur Point',sans-serif;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;border-radius:1px;transition:all 0.2s;}.btn-outline:hover{color:var(--cream);border-color:rgba(242,225,199,0.4);}
+@media(max-width:768px){.header{padding:24px;flex-direction:column;align-items:flex-start;gap:12px;}.wrapper{padding:0 24px;}.form-grid{grid-template-columns:1fr;}.score-strip{grid-template-columns:repeat(3,1fr);}.comp-row,.matrix-grid{grid-template-columns:1fr;}.report-actions{flex-direction:column;}}
+</style>
+</head>
+<body><script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var t = p.get('token');
+  if(t !== 'margeaux2026mxm'){
+    document.body.style.display='none';
+    window.location.replace('https://moxiedmedia.github.io/moxied/moxied-tools/');
+  }
+})();
+</script>
+<div class="header">
+  <div><div class="brand-name">Margeaux<em>.</em></div><div class="brand-sub">Brick & Mortar + MarComm Audit · Moxied Media</div></div>
+  <div class="by-line">An AI audit agent by<br><strong>Moxied Media</strong></div>
+</div>
+<div class="wrapper">
+  <div class="intro">
+    <p class="intro-eyebrow">Brick & Mortar + MarComm Audit</p>
+    <h1 class="intro-headline">Your physical brand — seen clearly, from the outside in.</h1>
+    <p class="intro-body">Margeaux audits physical businesses with the eye of a brand strategist who understands that space IS brand expression. She sees what owners miss because they're too close — and tells you exactly what to fix.</p>
+  </div>
+  <div class="form-section" id="formSection">
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" id="brandName" type="text" placeholder="e.g. The Larder, Bloom Studio"></div>
+      <div class="form-group"><label class="form-label">Website or Social URL</label><input class="form-input" id="brandURL" type="text" placeholder="yoursite.com or @handle"></div>
+      <div class="form-group"><label class="form-label">Business Type</label>
+        <select class="form-select" id="industry">
+          <option value="">Select type</option>
+          <option>Retail — Apparel / Accessories</option>
+          <option>Retail — Home / Lifestyle</option>
+          <option>Retail — Beauty / Wellness</option>
+          <option>Retail — Food / Specialty Grocery</option>
+          <option>Restaurant / Café / Bar</option>
+          <option>Fitness / Wellness Studio</option>
+          <option>Salon / Spa / Personal Care</option>
+          <option>Gallery / Creative Space</option>
+          <option>Multi-location / Chain</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Average Transaction / Visit Value</label>
+        <select class="form-select" id="pricePoint">
+          <option value="">Select range</option>
+          <option>Under $30</option><option>$30–75</option><option>$75–200</option><option>$200+</option>
+        </select>
+      </div>
+      <div class="form-group full"><label class="form-label">Target Customer</label><input class="form-input" id="targetCustomer" type="text" placeholder="Who walks through your door — and who do you wish would?"></div>
+      <div class="form-group full"><label class="form-label">Your Key Differentiator</label><input class="form-input" id="differentiator" type="text" placeholder="The thing that makes your space worth going out of the way for"></div>
+      <div class="form-group full"><label class="form-label">Competitor or Nearby Benchmark</label><input class="form-input" id="competitor" type="text" placeholder="Who do customers compare you to — local or national?"></div>
+      <div class="form-group full"><label class="form-label">Top 1–2 Brand or MarComm Concerns</label><textarea class="form-textarea" id="concerns" placeholder="Where does your brand fall short? Foot traffic, retention, online presence, staff consistency, awareness?"></textarea></div>
+    </div>
+    <div class="run-btn"><button class="btn-primary" onclick="runAudit()">Run the Audit</button><span class="btn-hint">Takes about 30 seconds.</span></div>
+  </div>
+  <div class="loading" id="loading">
+    <p class="loading-label">Margeaux is reading your brand</p>
+    <div class="loading-bar-track"><div class="loading-bar" id="loadingBar"></div></div>
+    <p class="loading-stage" id="loadingStage">Walking your physical experience...</p>
+  </div>
+  <div class="report" id="report"></div>
+</div>
+<script>
+const STAGES=['Walking your physical experience...','Reading your digital presence...','Mapping the in-store to online gap...','Assessing your marcomm strategy...','Benchmarking against the category...','Writing the honest read...'];
+function runAudit(){
+  const brand=document.getElementById('brandName').value.trim();
+  const url=document.getElementById('brandURL').value.trim();
+  const industry=document.getElementById('industry').value;
+  const price=document.getElementById('pricePoint').value;
+  const customer=document.getElementById('targetCustomer').value.trim();
+  const diff=document.getElementById('differentiator').value.trim();
+  const competitor=document.getElementById('competitor').value.trim();
+  const concerns=document.getElementById('concerns').value.trim();
+  if(!brand||!industry||!customer||!diff){alert('Please fill in Business Name, Business Type, Target Customer, and your Key Differentiator.');return;}
+  document.getElementById('formSection').style.display='none';
+  const loading=document.getElementById('loading');loading.classList.add('active');
+  const bar=document.getElementById('loadingBar');const stageEl=document.getElementById('loadingStage');
+  let idx=0,pct=0;
+  const interval=setInterval(()=>{pct+=Math.random()*18+5;if(pct>95)pct=95;bar.style.width=pct+'%';if(idx<STAGES.length-1){idx++;stageEl.textContent=STAGES[idx];}},1800);
+  const prompt=`You are Margeaux, a brick-and-mortar brand and marketing communications audit agent created by Moxied Media. You audit physical businesses with the eye of a brand strategist who understands that physical space IS brand expression. Your voice is warm but exacting. You see what owners miss because they're too close.\n\nYou are auditing this business:\n- Business Name: ${brand}\n- Website/Social: ${url||'not provided'}\n- Business Type: ${industry}\n- Average Transaction Value: ${price||'not specified'}\n- Target Customer: ${customer}\n- Their Key Differentiator: ${diff}\n- Competitor/Benchmark: ${competitor||'not specified'}\n- Brand/MarComm Concerns: ${concerns||'not specified'}\n\nKey failure modes for B&M brands: (1) beautiful space, invisible online; (2) strong social, disappointing IRL; (3) marcomm that's all acquisition and no retention; (4) staff who don't know the brand story; (5) no community infrastructure to convert walk-ins to regulars.\n\nProduce a complete audit in this EXACT JSON structure. Return ONLY valid JSON with no markdown, no preamble, no backticks.\n\n{"verdict":"One sentence. The honest bottom line. Under 22 words.","scores":{"physical_brand_experience":{"score":0,"note":"8 words max — space as brand"},"digital_instore_alignment":{"score":0,"note":"8 words max — online to IRL coherence"},"marcomm_strategy":{"score":0,"note":"8 words max — is there a real strategy"},"voice_consistency":{"score":0,"note":"8 words max — end-to-end brand coherence"},"community_retention":{"score":0,"note":"8 words max — are they building loyalty infrastructure"}},"what_works":{"headline":"6 words max — the real strength","body":"2–3 paragraphs. What is this business doing well at the brand level?"},"what_isnt_working":{"headline":"6 words max — the honest gap","body":"2–3 paragraphs. Name the specific B&M brand failure. Be direct."},"pull_quote":"The most important thing this business needs to hear. Under 28 words.","marcomm_matrix":{"headline":"What the marcomm strategy is — and what it should be","current_state":{"label":"Current State","title":"2–4 word label","body":"2–3 sentences on their current marcomm approach."},"gap":{"label":"The Gap","title":"2–4 word label","body":"2–3 sentences on the specific marcomm gap."},"opportunity":{"label":"The Opportunity","title":"2–4 word label","body":"2–3 sentences on the specific marcomm strategy this business should be running."},"channel_priority":{"label":"Channel Priority","title":"Where to focus first","body":"2–3 sentences naming the 1–2 channels that will move the needle most."}},"benchmark":{"headline":"What the comparison reveals about positioning","their_brand_name":"${brand}","their_analysis":"2–3 sentences on where this business sits relative to the benchmark.","competitor_name":"${competitor||'category standard'}","competitor_analysis":"2–3 sentences on what the benchmark does better.","the_gap":"One focused paragraph on the specific gap."},"actions":[{"priority":"This Week","title":"5 words max","body":"Something actionable before the week is out."},{"priority":"This Month","title":"5 words max","body":"A marcomm move that starts building retention or community."},{"priority":"This Quarter","title":"5 words max","body":"A structural brand or marketing investment."},{"priority":"Ongoing","title":"5 words max","body":"The discipline that turns walk-ins into regulars and regulars into advocates."}],"consulting_hook":"One sentence specific to THIS business that names what a Moxied Media engagement would unlock."}`;
+  async function callAPI(attempt) {
+    if(!attempt) attempt = 1;
+    if(attempt > 1) {
+      document.getElementById('loadingStage').textContent = 'Retrying the analysis...';
+    }
+    try {
+      var response = await fetch("https://icy-sky-f716.hi-a58.workers.dev", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ apiKey: "SK_ANT_API03_KUG1WKWD1TEL4PVMTULRPO6ZDIKHK77EP1l22MSDVCNNV83PKRGY89QUI7F_TRFJHZR_FV_EQ06FYF_3PQ1KW_9SR5QAAA", model: "claude-sonnet-4-20250514", max_tokens: 4000, messages: [{role: "user", content: prompt}] })
+      });
+      var data = await response.json();
+      clearInterval(interval);
+      bar.style.width = '100%';
+      await new Promise(function(r){ setTimeout(r, 800); });
+      loading.classList.remove('active');
+      var text = (data.content || []).map(function(b){ return b.text || ''; }).join('');
+      var clean = text.replace(/```json|```/g, '').trim();
+      var result = JSON.parse(clean);
+      renderReport(result, {brand,url,industry,price,customer,diff,competitor,concerns});
+    } catch(e) {
+      if(attempt < 3) {
+        await new Promise(function(r){ setTimeout(r, 2500); });
+        callAPI(attempt + 1);
+      } else {
+        clearInterval(interval);
+        loading.classList.remove('active');
+        renderError();
+      }
+    }
+  }
+  callAPI(1);
+}
+function sc(s){return s>=8?'high':s>=6?'mid':'low';}
+function renderReport(r,inputs){
+  const report=document.getElementById('report');
+  const now=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  report.innerHTML=`
+    <div class="report-header"><div class="report-eyebrow">Margeaux · Brand + MarComm Audit</div><div class="report-title">${inputs.brand}</div><div class="report-meta"><span>${inputs.industry}</span><span>${inputs.price||'Transaction value not specified'}</span><span>vs. ${inputs.competitor||'category'}</span><span>${now}</span></div></div>
+    <div style="background:rgba(145,85,64,0.08);border:1px solid rgba(145,85,64,0.2);padding:20px 24px;margin-bottom:40px;"><p style="font-family:'Cormorant',serif;font-size:20px;font-style:italic;color:var(--cream);line-height:1.4;">${r.verdict}</p></div>
+    <div class="score-strip">${Object.entries(r.scores).map(([key,val])=>`<div class="score-item"><div class="score-num ${sc(val.score)}">${val.score}</div><div class="score-label">${key.replace(/_/g,' ')}<br><span style="font-style:italic;opacity:0.7">${val.note}</span></div></div>`).join('')}</div>
+    <div class="report-section"><div class="section-label">What's Working</div><div class="section-title">${r.what_works.headline}</div><div class="section-body">${r.what_works.body.split('\n').map(p=>p.trim()?`<p>${p}</p>`:'').join('')}</div></div>
+    <div class="pull-quote"><p>${r.pull_quote}</p></div>
+    <div class="report-section"><div class="section-label">The Honest Critique</div><div class="section-title">${r.what_isnt_working.headline}</div><div class="section-body">${r.what_isnt_working.body.split('\n').map(p=>p.trim()?`<p>${p}</p>`:'').join('')}</div></div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">MarComm Matrix</div><div class="section-title">${r.marcomm_matrix.headline}</div>
+      <div class="matrix-grid">${['current_state','gap','opportunity','channel_priority'].map(key=>`<div class="matrix-card"><div class="matrix-card-label">${r.marcomm_matrix[key].label}</div><div class="matrix-card-title">${r.marcomm_matrix[key].title}</div><p>${r.marcomm_matrix[key].body}</p></div>`).join('')}</div>
+    </div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">Benchmark</div><div class="section-title">${r.benchmark.headline}</div>
+      <div class="comp-row"><div class="comp-card"><div class="comp-card-label">Your Business</div><div class="comp-card-name">${r.benchmark.their_brand_name}</div><p>${r.benchmark.their_analysis}</p></div><div class="comp-card"><div class="comp-card-label">Benchmark</div><div class="comp-card-name">${r.benchmark.competitor_name}</div><p>${r.benchmark.competitor_analysis}</p></div></div>
+      <div class="gap-block"><div class="section-label" style="margin-bottom:8px">The Gap</div><p>${r.benchmark.the_gap}</p></div>
+    </div>
+    <hr class="divider">
+    <div class="report-section"><div class="section-label">Action Plan</div><div class="section-title">Four moves. In order.</div>
+      <ul class="action-list">${r.actions.map((a,i)=>`<li><div class="action-num">${i+1}</div><div class="action-text"><strong>${a.priority} — ${a.title}</strong>${a.body}</div></li>`).join('')}</ul>
+    </div>
+    <div class="cta-block"><div class="cta-eyebrow">Take This Further</div><div class="cta-headline">This audit tells you what.<br>Moxied tells you how.</div><div class="cta-body">${r.consulting_hook}</div><button class="cta-btn" onclick="window.open('mailto:hi@moxiedmedia.io?subject=MarComm Consulting Inquiry — ${encodeURIComponent(inputs.brand)}','_blank')">Request an Evaluation →</button></div>
+    <div class="report-actions"><button class="btn-outline" onclick="window.print()">Download / Print Report</button><button class="btn-outline" onclick="location.reload()">Run Another Audit</button></div>`;
+  report.classList.add('active');report.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderError(){document.getElementById('report').innerHTML=`<div style="padding:60px 0;text-align:center"><p style="font-family:'Cormorant',serif;font-size:22px;font-style:italic;color:var(--cream);margin-bottom:12px">Something went sideways.</p><p style="color:var(--steel);font-size:14px;margin-bottom:28px">Try again — it usually resolves on the second run.</p><button class="btn-primary" onclick="location.reload()">Start Over</button></div>`;document.getElementById('report').classList.add('active');}
+</script>
+</body>
+</html>
